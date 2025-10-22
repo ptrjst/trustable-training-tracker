@@ -1,0 +1,341 @@
+{
+  "workshop": {
+    "title": "🎯 Introduction to Scrum",
+    "presenter": {
+      "name": "Peter Joost",
+      "jobTitle": "Process Architect & Agile Coach",
+      "link": "https://linkedin.com/in/peter-joost"
+    },
+    "description": "Comprehensive one-day Scrum training combining theory, hands-on practice, and real-world application. Participants will experience all Scrum events through interactive simulations and leave with actionable takeaways for Monday morning.",
+    "learningObjectives": [
+      "Explain the Scrum framework including all roles, events, and artifacts",
+      "Facilitate a complete Sprint cycle from Planning to Retrospective",
+      "Create and manage a Product Backlog with proper prioritization"
+    ],
+    "teams": [
+      {
+        "name": "Team Alpha",
+        "memberCount": 6,
+        "scenario": "E-commerce platform Sprint simulation"
+      },
+      {
+        "name": "Team Beta",
+        "memberCount": 5,
+        "scenario": "Mobile app development Sprint simulation"
+      },
+      {
+        "name": "Team Gamma",
+        "memberCount": 7,
+        "scenario": "API development Sprint simulation"
+      }
+    ],
+    "sessions": [
+      {
+        "id": "session-1",
+        "title": "Session 1: Agile Mindset & Scrum Foundations",
+        "icon": "☕",
+        "color": "#e3f2fd",
+        "cards": [
+          {
+            "id": "welcome",
+            "title": "Welcome & Learning Objectives (new)",
+            "type": "intro",
+            "duration": "10 min",
+            "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800",
+            "content": [
+              "Workshop overview and agenda",
+              "Review of 3 learning objectives",
+              "Team introductions and icebreaker",
+              "Explanation of fist-of-five retrospective",
+              "Housekeeping: breaks, parking lot, Q&A"
+            ],
+            "links": [
+              {"title": "Scrum Guide", "url": "https://scrumguides.org"},
+              {"title": "Agile Manifesto", "url": "https://agilemanifesto.org"}
+            ],
+            "notes": "Show learning objectives panel immediately. Explain that teams will vote 1-5 on achievement at end of day. Set clear expectations. Start workshop timer now!"
+          },
+          {
+            "id": "waterfall-tower",
+            "title": "Waterfall Tower Challenge",
+            "type": "activity",
+            "duration": "20 min",
+            "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800",
+            "content": [
+              "Mystery challenge: Build tallest tower",
+              "Waterfall rules: Plan everything first, no changes allowed",
+              "Experience the pain of late feedback",
+              "Debrief: Why didn't this work well?",
+              "Sets up the need for iterative approach"
+            ],
+            "notes": "DON'T reveal it's 'waterfall' yet! Let them experience frustration. Key learning: Late feedback = waste. In debrief, connect to need for Scrum. Supports Learning Objective #2."
+          },
+          {
+            "id": "agile-manifesto",
+            "title": "The Agile Manifesto",
+            "type": "theory",
+            "duration": "25 min",
+            "image": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=800",
+            "content": [
+              "The 4 values of the Agile Manifesto",
+              "Critical distinction: 'over' not 'instead of'",
+              "The 12 principles behind agile software",
+              "Real-world examples from participants' contexts",
+              "Connection to Scrum framework"
+            ],
+            "notes": "Read values SLOWLY. Emphasize both sides have value. Ask: 'What would valuing individuals over processes look like in YOUR work?' Get concrete examples. Builds toward Learning Objective #1."
+          },
+          {
+            "id": "iterative-incremental",
+            "title": "Iterative vs Incremental",
+            "type": "concept",
+            "duration": "10 min",
+            "image": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800",
+            "content": [
+              "Incremental: piece by piece completion",
+              "Iterative: refine the whole thing repeatedly",
+              "Scrum uses BOTH approaches",
+              "Mona Lisa example: incremental parts vs iterative refinement",
+              "Which handles changing requirements better?"
+            ],
+            "notes": "Use visual examples. Most people confuse these! Scrum is both: Incremental (working software each Sprint) AND Iterative (refinement). Ask which handles change better?"
+          },
+          {
+            "id": "why-scrum",
+            "title": "Why Scrum?",
+            "type": "theory",
+            "duration": "25 min",
+            "image": "https://www.youtube.com/watch?v=2n70UhgEWg8",
+            "content": [
+              "The software crisis of the 1990s",
+              "Heavy processes weren't working",
+              "Rugby metaphor: team moves together, adaptively",
+              "Foundation: empiricism and inspect-adapt cycles",
+              "Scrum as lightweight framework, not methodology"
+            ],
+            "notes": "Context matters! Scrum emerged from pain. Not a methodology - it's a framework. You fill in practices. Foundation is empiricism. Supports Learning Objective #1."
+          },
+          {
+            "id": "pillars-values",
+            "title": "Three Pillars & Five Values",
+            "type": "theory",
+            "duration": "15 min",
+            "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800",
+            "content": [
+              "Three pillars: Transparency, Inspection, Adaptation",
+              "Can't adapt without inspecting; can't inspect without transparency",
+              "Five values: Commitment, Focus, Openness, Respect, Courage",
+              "All Scrum practices support empiricism",
+              "Values enable effective teamwork"
+            ],
+            "notes": "FOUNDATION of Scrum. Use simple examples: 'If work is hidden, can team help? That's transparency.' Reference these pillars ALL DAY. Values discussion comes alive in simulation later."
+          }
+        ],
+        "breakAfter": {
+          "title": "☕ Coffee Break",
+          "duration": "15 minutes"
+        }
+      },
+      {
+        "id": "session-2",
+        "title": "Session 2: Scrum Framework Deep Dive",
+        "icon": "🔍",
+        "color": "#f3e5f5",
+        "cards": [
+          {
+            "id": "scrum-roles",
+            "title": "The Scrum Team Roles",
+            "type": "roles",
+            "duration": "30 min",
+            "image": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800",
+            "content": [
+              "One team with three accountability areas",
+              "Product Owner: Maximize value, ONE person (critical!)",
+              "Scrum Master: Enable team effectiveness, servant leader",
+              "Developers: Create valuable Increment each Sprint (3-9 people)",
+              "No hierarchy, no sub-teams, cross-functional",
+              "Common anti-patterns to avoid"
+            ],
+            "notes": "ONE team! PO = ONE person. SM ≠ project manager. Developers = everyone creating product. Address 'But in my company...' with: 'Scrum defines this for a reason.' Directly supports Learning Objective #1."
+          },
+          {
+            "id": "scrum-events",
+            "title": "Scrum Events Overview",
+            "type": "events",
+            "duration": "45 min",
+            "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800",
+            "content": [
+              "The Sprint as container (1-4 weeks, typically 2)",
+              "Sprint Planning: Create Sprint Backlog and Sprint Goal",
+              "Daily Scrum: 15min inspect & adapt, plan next 24h",
+              "Sprint Review: Inspect Increment, adapt Product Backlog",
+              "Sprint Retrospective: Inspect team & process, plan improvements",
+              "All events are timeboxed inspect-adapt opportunities"
+            ],
+            "notes": "Walk through Sprint cycle with timeline. Connect EVERY event to three pillars. 'Daily Scrum: What inspecting? What adapting?' You'll LIVE this in simulation. Critical for Learning Objective #2."
+          },
+          {
+            "id": "scrum-artifacts",
+            "title": "Scrum Artifacts",
+            "type": "artifacts",
+            "duration": "15 min",
+            "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800",
+            "content": [
+              "Three artifacts, three commitments",
+              "Product Backlog → Product Goal",
+              "Sprint Backlog → Sprint Goal",
+              "Increment → Definition of Done",
+              "Transparency through artifacts",
+              "Ask: What would 'Done' mean for your work?"
+            ],
+            "notes": "Artifacts make work transparent. Each has a commitment that gives it purpose. Product Goal = why we exist. Sprint Goal = why this Sprint. DoD = quality bar. Supports Learning Objective #1 and #3."
+          },
+          {
+            "id": "backlog-exercise",
+            "title": "Product Backlog Workshop",
+            "type": "practice",
+            "duration": "40 min",
+            "image": "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800",
+            "content": [
+              "Teams create Product Backlog for sample product",
+              "Practice writing user stories",
+              "Order by value (not effort!)",
+              "Acceptance Criteria vs Definition of Done",
+              "Product Goal as commitment"
+            ],
+            "notes": "Use relatable product. Value ordering is HARD - coach them. AC = item-specific. DoD = applies to all. Directly practices Learning Objective #3."
+          }
+        ],
+        "breakAfter": {
+          "title": "🍕 Lunch Break",
+          "duration": "60 minutes"
+        }
+      },
+      {
+        "id": "session-3",
+        "title": "Session 3: Sprint Simulation",
+        "icon": "🎯",
+        "color": "#fff3e0",
+        "cards": [
+          {
+            "id": "simulation-setup",
+            "title": "Setup & Team Formation",
+            "type": "setup",
+            "duration": "10 min",
+            "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800",
+            "content": [
+              "Form Scrum Teams of 5-7 people",
+              "Assign roles: 1 PO, 1 SM, rest Developers",
+              "Hand out requirement cards (don't reveal conflict!)",
+              "Materials: paper, markers, sticky notes",
+              "Goal: Build event management system in 3 Sprints"
+            ],
+            "notes": "Formation critical. Balanced teams. Mystery: They're working on SAME event but don't know it yet. This creates organic scaling challenge. Directly practices Learning Objective #2."
+          },
+          {
+            "id": "sprint-1",
+            "title": "Sprint 1 - Complete Cycle",
+            "type": "practice",
+            "duration": "37 min",
+            "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800",
+            "content": [
+              "Sprint Planning: 10 min",
+              "Sprint Execution: 20 min",
+              "Sprint Review: 5 min (facilitator asks questions)",
+              "Sprint Retrospective: 2 min",
+              "Teams work independently - conflicts emerge"
+            ],
+            "notes": "Let them work independently. During Review, YOUR questions reveal conflicts. 'Team A registered 50 people. Team B registered 30. Total venue capacity?' Plant seeds of confusion. Watch for Learning Objective #2."
+          },
+          {
+            "id": "sprint-2",
+            "title": "Sprint 2 - Adaptation",
+            "type": "practice",
+            "duration": "35 min",
+            "image": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=800",
+            "content": [
+              "Sprint Planning: 8 min",
+              "Sprint Execution: 20 min",
+              "Sprint Review: 5 min (escalate conflicts)",
+              "Sprint Retrospective: 2 min",
+              "DON'T suggest coordination - let them discover"
+            ],
+            "notes": "Let struggle continue. Escalate conflicts in Review. Build pressure: 'One more Sprint to launch!' See if they self-organize coordination. Empiricism in action. Learning Objective #2."
+          },
+          {
+            "id": "simulation-debrief",
+            "title": "Debrief & Scaling Intro",
+            "type": "discussion",
+            "duration": "18 min",
+            "image": "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800",
+            "content": [
+              "Extract learning about Scrum AND scaling",
+              "What worked well? What was hard?",
+              "When did you realize the conflict?",
+              "What did you invent to solve it?",
+              "NOW teach: Scrum of Scrums, shared backlog, scaling frameworks"
+            ],
+            "notes": "Rich discussion! They experienced scaling challenge firsthand. NOW teach formal approaches: Scrum of Scrums, LeSS, SAFe. Experience before explanation! Supports all 3 Learning Objectives."
+          }
+        ],
+        "breakAfter": {
+          "title": "☕ Afternoon Break",
+          "duration": "15 minutes"
+        }
+      },
+      {
+        "id": "session-4",
+        "title": "Session 4: Application & Retrospective",
+        "icon": "💡",
+        "color": "#e8f5e9",
+        "cards": [
+          {
+            "id": "action-planning",
+            "title": "Personal Action Planning",
+            "type": "takeaway",
+            "duration": "15 min",
+            "image": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800",
+            "content": [
+              "Each person identifies 1-3 actions for next week",
+              "What will you try first?",
+              "What support do you need?",
+              "Accountability partner check-in",
+              "Resources for continued learning"
+            ],
+            "notes": "Make it concrete! Written commitments with dates. Share with partner for accountability. Address all parking lot items."
+          },
+          {
+            "id": "fist-of-five",
+            "title": "🎓 Fist-of-Five Retrospective",
+            "type": "closing",
+            "duration": "25 min",
+            "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800",
+            "content": [
+              "Review the 3 learning objectives",
+              "Each team votes 1-5 on each objective",
+              "1-2: Did not meet | 3: Met minimally | 4: Met as expected | 5: Exceeded",
+              "Discuss gaps and how to address them",
+              "Celebrate achievements!"
+            ],
+            "notes": "OPEN LEARNING OBJECTIVES PANEL → Click 'Open Team Voting'. Let teams discuss and vote together (you fill in their votes). Be honest about gaps - they're learning opportunities. End on celebration!"
+          },
+          {
+            "id": "closing",
+            "title": "Workshop Closing",
+            "type": "closing",
+            "duration": "10 min",
+            "image": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=800",
+            "content": [
+              "Thank participants for energy and engagement",
+              "Export activity log and voting results",
+              "Remind about follow-up resources",
+              "Certificate of attendance if applicable",
+              "Challenge: Apply ONE thing this week!"
+            ],
+            "notes": "End with appreciation. Export activity log now! Remind them: 'Becoming agile is a journey, not a destination.' Stay available for questions. STOP WORKSHOP TIMER."
+          }
+        ]
+      }
+    ]
+  }
+}

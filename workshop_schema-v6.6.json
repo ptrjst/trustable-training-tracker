@@ -1,0 +1,384 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Trustable Training Tracker v6.2 - Complete Schema",
+  "description": "Schema for workshop content with learning objectives, teams, and activity logging",
+  "type": "object",
+  "required": ["workshop"],
+  "properties": {
+    "workshop": {
+      "type": "object",
+      "required": ["title", "sessions"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Main workshop title (can include emoji)",
+          "minLength": 1,
+          "maxLength": 100,
+          "examples": ["🎯 Scrum Training Workshop"]
+        },
+        "presenter": {
+          "oneOf": [
+            {
+              "type": "string",
+              "description": "Presenter info as single string (deprecated - use object format)",
+              "examples": ["John Doe - Senior Agile Coach"]
+            },
+            {
+              "type": "object",
+              "description": "Presenter information object (recommended format)",
+              "required": ["name", "jobTitle", "link"],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Presenter's name",
+                  "examples": ["Peter", "John Doe"]
+                },
+                "jobTitle": {
+                  "type": "string",
+                  "description": "Presenter's job title or role",
+                  "examples": ["Process Architect & Agile Coach", "Senior Scrum Master"]
+                },
+                "link": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "URL for QR code (LinkedIn, website, etc.)",
+                  "examples": ["https://linkedin.com/in/yourprofile"]
+                }
+              }
+            }
+          ]
+        },
+        "description": {
+          "type": "string",
+          "description": "Workshop description/intent (expandable in UI if long)",
+          "minLength": 1,
+          "maxLength": 1000,
+          "examples": ["One-day intensive Scrum training covering fundamentals and practical application"]
+        },
+        "qrCodeLink": {
+          "type": "string",
+          "description": "DEPRECATED - Use presenter.link instead. URL for QR code",
+          "format": "uri"
+        },
+        "learningObjectives": {
+          "type": "array",
+          "description": "3-5 workshop-level learning objectives for fist-of-five assessment",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "description": "Clear, measurable learning objective",
+            "minLength": 10,
+            "maxLength": 200,
+            "examples": [
+              "Explain the Scrum framework including all roles, events, and artifacts",
+              "Facilitate a complete Sprint cycle from Planning to Retrospective"
+            ]
+          }
+        },
+        "teams": {
+          "type": "array",
+          "description": "Teams for voting and tracking (can be managed in UI)",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Team name",
+                "examples": ["Team Alpha", "Product Team"]
+              },
+              "memberCount": {
+                "type": "integer",
+                "description": "Number of team members",
+                "minimum": 0,
+                "default": 0
+              },
+              "scenario": {
+                "type": "string",
+                "description": "Training scenario or assignment for this team",
+                "examples": ["E-commerce platform Sprint simulation", "Mobile app development"]
+              }
+            }
+          }
+        },
+        "sessions": {
+          "type": "array",
+          "description": "Array of workshop sessions",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/definitions/session"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "session": {
+      "type": "object",
+      "required": ["id", "title", "icon", "color", "cards"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique session identifier",
+          "pattern": "^[a-zA-Z0-9-_]+$",
+          "examples": ["session-1", "morning-session"]
+        },
+        "title": {
+          "type": "string",
+          "description": "Session title",
+          "minLength": 1,
+          "maxLength": 150,
+          "examples": ["Session 1: Agile Mindset & Scrum Foundations"]
+        },
+        "icon": {
+          "type": "string",
+          "description": "Emoji icon for the session",
+          "minLength": 1,
+          "maxLength": 10,
+          "examples": ["☕", "🎯", "💡"]
+        },
+        "color": {
+          "type": "string",
+          "description": "Background color for session icon and detail view header (hex format)",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "examples": ["#e3f2fd", "#f3e5f5"]
+        },
+        "cards": {
+          "type": "array",
+          "description": "Array of topic cards in this session",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/definitions/card"
+          }
+        },
+        "breakAfter": {
+          "type": "object",
+          "description": "Optional break indicator after this session",
+          "properties": {
+            "title": {
+              "type": "string",
+              "examples": ["Coffee Break", "Lunch Break"]
+            },
+            "duration": {
+              "type": "string",
+              "examples": ["15 minutes", "60 minutes"]
+            }
+          }
+        }
+      }
+    },
+    "card": {
+      "type": "object",
+      "required": ["id", "title", "type", "duration", "notes"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique card identifier",
+          "pattern": "^[a-zA-Z0-9-_]+$",
+          "examples": ["card-0", "intro-welcome"]
+        },
+        "title": {
+          "type": "string",
+          "description": "Card/topic title",
+          "minLength": 1,
+          "maxLength": 100,
+          "examples": ["Welcome & Introduction", "Planning Poker Exercise"]
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of activity/content",
+          "enum": [
+            "intro",
+            "activity",
+            "theory",
+            "discussion",
+            "practice",
+            "concept",
+            "roles",
+            "events",
+            "method",
+            "artifacts",
+            "important",
+            "setup",
+            "context",
+            "ux",
+            "takeaway",
+            "closing"
+          ],
+          "examples": ["activity", "theory", "discussion"]
+        },
+        "duration": {
+          "type": "string",
+          "description": "Estimated duration for this topic (used for countdown timer)",
+          "pattern": "^[0-9]+\\s*(min|minutes|mins|hour|hours|hrs|h)$",
+          "examples": ["20 min", "1 hour", "45 mins"]
+        },
+        "image": {
+          "type": "string",
+          "description": "Optional image URL for full-page detail view",
+          "format": "uri",
+          "examples": [
+            "https://example.com/images/scrum-board.jpg",
+            "images/agile-manifesto.png",
+            ""
+          ]
+        },
+        "content": {
+          "type": "array",
+          "description": "Bullet points for full-page detail view (single item = no bullet, multiple = bulleted list)",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "examples": [
+            [
+              "First key point about this topic",
+              "Second important concept to cover",
+              "Third takeaway for participants"
+            ]
+          ]
+        },
+        "links": {
+          "type": "array",
+          "description": "Optional links/resources shown in detail view sidebar",
+          "items": {
+            "type": "object",
+            "required": ["url"],
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "Display text for the link",
+                "examples": ["Scrum Guide", "Additional Resources"]
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "Target URL",
+                "examples": ["https://scrumguides.org", "https://example.com/resource.pdf"]
+              }
+            }
+          },
+          "examples": [
+            [
+              {"title": "Scrum Guide", "url": "https://scrumguides.org"},
+              {"title": "Exercise Template", "url": "https://example.com/template.pdf"}
+            ]
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "description": "Speaker notes / facilitation guidance (shown in speaker notes window with countdown timer)",
+          "minLength": 1,
+          "maxLength": 2000,
+          "examples": ["Welcome students, introduce yourself briefly. Set expectations for the day. Timer will count down from duration when card is in progress."]
+        }
+      }
+    }
+  }
+}", "intro-welcome"]
+        },
+        "title": {
+          "type": "string",
+          "description": "Card/topic title",
+          "minLength": 1,
+          "maxLength": 100,
+          "examples": ["Welcome & Introduction", "Planning Poker Exercise"]
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of activity/content",
+          "enum": [
+            "intro",
+            "activity",
+            "theory",
+            "discussion",
+            "practice",
+            "concept",
+            "roles",
+            "events",
+            "method",
+            "artifacts",
+            "important",
+            "setup",
+            "context",
+            "ux",
+            "takeaway",
+            "closing"
+          ],
+          "examples": ["activity", "theory", "discussion"]
+        },
+        "duration": {
+          "type": "string",
+          "description": "Estimated duration for this topic (used for countdown timer)",
+          "pattern": "^[0-9]+\\s*(min|minutes|mins|hour|hours|hrs|h)$",
+          "examples": ["20 min", "1 hour", "45 mins"]
+        },
+        "image": {
+          "type": "string",
+          "description": "Optional image URL for full-page detail view",
+          "format": "uri",
+          "examples": [
+            "https://example.com/images/scrum-board.jpg",
+            "images/agile-manifesto.png",
+            ""
+          ]
+        },
+        "content": {
+          "type": "array",
+          "description": "Bullet points for full-page detail view (single item = no bullet, multiple = bulleted list)",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "examples": [
+            [
+              "First key point about this topic",
+              "Second important concept to cover",
+              "Third takeaway for participants"
+            ]
+          ]
+        },
+        "links": {
+          "type": "array",
+          "description": "Optional links/resources shown in detail view sidebar",
+          "items": {
+            "type": "object",
+            "required": ["url"],
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "Display text for the link",
+                "examples": ["Scrum Guide", "Additional Resources"]
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "Target URL",
+                "examples": ["https://scrumguides.org", "https://example.com/resource.pdf"]
+              }
+            }
+          },
+          "examples": [
+            [
+              {"title": "Scrum Guide", "url": "https://scrumguides.org"},
+              {"title": "Exercise Template", "url": "https://example.com/template.pdf"}
+            ]
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "description": "Speaker notes / facilitation guidance (shown in speaker notes window with countdown timer)",
+          "minLength": 1,
+          "maxLength": 2000,
+          "examples": ["Welcome students, introduce yourself briefly. Set expectations for the day. Timer will count down from duration when card is in progress."]
+        }
+      }
+    }
+  }
+}
